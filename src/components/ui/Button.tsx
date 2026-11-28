@@ -2,11 +2,11 @@ import clsx from "clsx";
 import type { ReactNode } from "react";
 
 const buttonVariants = {
-  default: "bg-zinc-600 text-white",
-  edit: "bg-blue-600 text-white",
-  delete: "bg-red-600 text-white",
-  save: "bg-green-600 text-white",
-  cancel: "bg-gray-300 text-zinc-800",
+  default: "bg-zinc-600 text-white hover:bg-zinc-700 ",
+  edit: "bg-blue-600 text-white hover:bg-blue-700 ",
+  delete: "bg-red-600 text-white hover:bg-red-700 ",
+  save: "bg-green-600 text-white hover:bg-green-700 ",
+  cancel: "bg-gray-300 text-zinc-800 hover:bg-gray-700 ",
 };
 
 type ButtonVariantsKeys = keyof typeof buttonVariants;
@@ -30,7 +30,7 @@ const Button = ({
   return (
     <button
       className={clsx(
-        "cursor-pointer rounded-md px-6 py-2 text-lg font-medium",
+        "cursor-pointer rounded-md px-6 py-2 text-lg font-medium transition",
         width,
         buttonVariants[variant],
         classes,
