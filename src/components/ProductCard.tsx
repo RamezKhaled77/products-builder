@@ -1,6 +1,10 @@
 import Button from "./ui/Button";
 
 const ProductCard = () => {
+  const editProduct = () => {
+    console.log("PRODUCT HAS BEEN EDITED");
+  };
+
   return (
     <div className="flex flex-col rounded-lg border border-gray-200 p-2">
       <img
@@ -27,8 +31,12 @@ const ProductCard = () => {
         </div>
         <span className="text-2xl font-medium">$500,00</span>
         <div className="flex items-center justify-between space-x-2 py-2">
-          <Button variant="edit">Edit</Button>
-          <Button variant="delete">Delete</Button>
+          <Button handleClick={editProduct} variant="edit">
+            Edit
+          </Button>
+          <Button handleClick={editProduct} variant="delete">
+            Delete
+          </Button>
         </div>
       </div>
     </div>

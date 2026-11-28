@@ -16,6 +16,7 @@ interface ButtonProps {
   variant?: ButtonVariantsKeys;
   classes?: string;
   width?: "w-full" | "w-fit";
+  handleClick: () => void;
 }
 
 const Button = ({
@@ -23,6 +24,7 @@ const Button = ({
   variant = "default",
   classes = "",
   width = "w-full",
+  handleClick,
   ...rest
 }: ButtonProps) => {
   return (
@@ -33,6 +35,7 @@ const Button = ({
         buttonVariants[variant],
         classes,
       )}
+      onClick={handleClick}
       {...rest}
     >
       {children}
