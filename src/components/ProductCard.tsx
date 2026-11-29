@@ -14,7 +14,7 @@ const ProductCard = ({
   };
 
   return (
-    <div className="flex flex-col rounded-lg border border-gray-200 p-2 shadow-sm">
+    <div className="mx-auto flex max-w-md flex-col rounded-lg border border-gray-200 p-2 shadow-sm md:max-w-lg">
       <img
         src={imageURL}
         alt="product placeholder"
