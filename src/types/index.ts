@@ -1,4 +1,4 @@
-type ProductNameTypes = "title" | "description" | "imageURL" | "price";
+export type ProductNameTypes = "title" | "description" | "imageURL" | "price";
 
 export interface Product {
   id?: string;

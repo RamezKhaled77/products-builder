@@ -6,7 +6,7 @@ const buttonVariants = {
   edit: "bg-blue-600 text-white hover:bg-blue-700 ",
   delete: "bg-red-600 text-white hover:bg-red-700 ",
   save: "bg-green-600 text-white hover:bg-green-700 ",
-  cancel: "bg-gray-300 text-zinc-800 hover:bg-gray-700 ",
+  cancel: "bg-gray-500 text-zinc-200 hover:bg-gray-600 ",
 };
 
 type ButtonVariantsKeys = keyof typeof buttonVariants;
