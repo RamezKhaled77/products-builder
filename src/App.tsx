@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import ProductCard from "./components/ProductCard";
 import Modal from "./components/ui/Modal";
 import { formInputsList, productList } from "./data";
@@ -6,16 +6,44 @@ import type { Product } from "./types";
 import Button from "./components/ui/Button";
 import { LabelInputGroup } from "./components/ui/LabelInputGroup";
 
+const defaultProduct = {
+  title: "",
+  description: "",
+  imageURL: "",
+  price: "",
+  colors: [],
+  category: "",
+};
+
 function App() {
+  //**SECTION - States
+  const [product, setProduct] = useState<Product>(defaultProduct);
+
   const [isOpen, setIsOpen] = useState(false);
 
-  function open() {
-    setIsOpen(true);
-  }
+  //**SECTION - Handlers
 
-  function close() {
-    setIsOpen(false);
-  }
+  const open = () => setIsOpen(true);
+  const close = () => setIsOpen(false);
+
+  const handleChangeInput = (e: ChangeEvent<HTMLInputElement>) => {
+    const { value, name } = e.target;
+
+    setProduct({
+      ...product,
+      [name]: value,
+    });
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    console.log(product);
+  };
+
+  const handleCancel = () => {
+    setProduct(defaultProduct);
+    close();
+  };
 
   return (
     <main className="container mx-auto">
@@ -28,19 +56,25 @@ function App() {
         <Button width="w-fit" handleClick={open}>
           Add Product
         </Button>
-        <Modal isOpen={isOpen} close={close} title="Add product">
-          {formInputsList.map((input) => (
-            <LabelInputGroup {...input} />
-          ))}
 
-          <div className="flex items-center space-x-3 pt-6">
-            <Button variant="save" handleClick={() => {}}>
-              Submit
-            </Button>
-            <Button variant="cancel" handleClick={() => {}}>
-              Cancel
-            </Button>
-          </div>
+        <Modal isOpen={isOpen} close={close} title="Add product">
+          <form onSubmit={handleSubmit}>
+            {formInputsList.map((input) => (
+              <LabelInputGroup
+                key={input.id}
+                value={product[input.name]}
+                onchange={handleChangeInput}
+                {...input}
+              />
+            ))}
+
+            <div className="flex items-center space-x-3 pt-6">
+              <Button variant="save">Submit</Button>
+              <Button variant="cancel" handleClick={handleCancel}>
+                Cancel
+              </Button>
+            </div>
+          </form>
         </Modal>
       </div>
     </main>

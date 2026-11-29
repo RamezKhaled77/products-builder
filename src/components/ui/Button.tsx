@@ -1,8 +1,8 @@
 import clsx from "clsx";
-import type { ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
 
 const buttonVariants = {
-  default: "bg-zinc-600 text-white hover:bg-zinc-700 ",
+  default: "bg-indigo-600 text-white hover:bg-indigo-700 ",
   edit: "bg-blue-600 text-white hover:bg-blue-700 ",
   delete: "bg-red-600 text-white hover:bg-red-700 ",
   save: "bg-green-600 text-white hover:bg-green-700 ",
@@ -16,7 +16,7 @@ interface ButtonProps {
   variant?: ButtonVariantsKeys;
   classes?: string;
   width?: "w-full" | "w-fit";
-  handleClick: () => void;
+  handleClick?: () => void;
 }
 
 const Button = ({
