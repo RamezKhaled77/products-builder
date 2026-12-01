@@ -37,25 +37,42 @@ function App() {
   const handleChangeInput = (e: ChangeEvent<HTMLInputElement>) => {
     const { value, name } = e.target;
 
-    setProduct({
+    const updatedProduct = {
       ...product,
       [name]: value,
-    });
+    };
+
+    setProduct(updatedProduct);
+
+    const validationErrors = productSchema(updatedProduct);
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: validationErrors[name as keyof ProductSchemaProps] ?? "",
+    }));
   };
   const handleCancel = () => {
     setProduct(defaultProduct);
+    setErrors({
+      title: "",
+      description: "",
+      imageURL: "",
+      price: "",
+    });
     close();
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const { title, description, imageURL, price } = product;
+    const errors = productSchema(product);
 
     const hasErrors = Object.values(errors).some((error) => error !== "");
 
+    console.log(hasErrors);
+
     if (hasErrors) {
-      setErrors(productSchema({ title, description, imageURL, price }));
+      setErrors(productSchema(product));
       console.log("Form has errors:", errors);
       return;
     }
