@@ -5,6 +5,7 @@ import { formInputsList, productList } from "./data";
 import type { Product } from "./types";
 import Button from "./components/ui/Button";
 import { LabelInputGroup } from "./components/ui/LabelInputGroup";
+import { productSchema } from "./validation";
 
 const defaultProduct = {
   title: "",
@@ -34,15 +35,22 @@ function App() {
       [name]: value,
     });
   };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    console.log(product);
-  };
-
   const handleCancel = () => {
     setProduct(defaultProduct);
     close();
+  };
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const errors = productSchema({
+      title: product.title,
+      description: product.description,
+      imageURL: product.imageURL,
+      price: product.price,
+    });
+
+    console.log(errors);
   };
 
   return (
