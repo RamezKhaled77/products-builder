@@ -22,3 +22,10 @@ export interface Category {
   name: string;
   imageURL: string;
 }
+
+export interface ProductSchemaProps {
+  title: string;
+  description: string;
+  imageURL: string;
+  price: string;
+}

@@ -6,6 +6,7 @@ import type { Product } from "./types";
 import Button from "./components/ui/Button";
 import { LabelInputGroup } from "./components/ui/LabelInputGroup";
 import { productSchema } from "./validation";
+import { type ProductSchemaProps } from "./types";
 
 const defaultProduct = {
   title: "",
@@ -22,6 +23,12 @@ function App() {
 
   const [isOpen, setIsOpen] = useState(false);
 
+  const [errors, setErrors] = useState<ProductSchemaProps>({
+    title: "",
+    description: "",
+    imageURL: "",
+    price: "",
+  });
   //**SECTION - Handlers
 
   const open = () => setIsOpen(true);
@@ -43,14 +50,17 @@ function App() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const errors = productSchema({
-      title: product.title,
-      description: product.description,
-      imageURL: product.imageURL,
-      price: product.price,
-    });
+    const { title, description, imageURL, price } = product;
 
-    console.log(errors);
+    const hasErrors = Object.values(errors).some((error) => error !== "");
+
+    if (hasErrors) {
+      setErrors(productSchema({ title, description, imageURL, price }));
+      console.log("Form has errors:", errors);
+      return;
+    }
+
+    console.log("Form submitted successfully:", product);
   };
 
   return (
@@ -66,12 +76,13 @@ function App() {
         </Button>
 
         <Modal isOpen={isOpen} close={close} title="Add product">
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} className="flex flex-col space-y-4">
             {formInputsList.map((input) => (
               <LabelInputGroup
                 key={input.id}
                 value={product[input.name]}
                 onchange={handleChangeInput}
+                errors={errors}
                 {...input}
               />
             ))}

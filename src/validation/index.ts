@@ -1,18 +1,13 @@
-interface productSchemaProps {
-  title: string;
-  description: string;
-  imageURL: string;
-  price: string;
-}
-
 /**
  *
  * @param product {title, description, imageURL, price}
  * @returns errorsObj
  */
 
-export const productSchema = (product: productSchemaProps) => {
-  const errors: productSchemaProps = {
+import type { ProductSchemaProps } from "../types";
+
+export const productSchema = (product: ProductSchemaProps) => {
+  const errors: ProductSchemaProps = {
     title: "",
     description: "",
     imageURL: "",
@@ -35,11 +30,10 @@ export const productSchema = (product: productSchemaProps) => {
   if (
     !product.title ||
     product.title.trim() === "" ||
-    product.title.length < 10 ||
+    product.title.length < 3 ||
     product.title.length > 80
   ) {
-    errors.title =
-      "Title is required and must be between 10 and 80 characters.";
+    errors.title = "Title is required and must be between 3 and 80 characters.";
   }
 
   if (
