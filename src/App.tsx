@@ -1,7 +1,9 @@
+import { v4 as uuid } from "uuid";
+
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import ProductCard from "./components/ProductCard";
 import Modal from "./components/ui/Modal";
-import { colors, formInputsList, productList } from "./data";
+import { COLORS_LIST, FORM_INPUTS_LIST, PRODUCT_LIST } from "./data";
 import type { Product } from "./types";
 import Button from "./components/ui/Button";
 import { LabelInputGroup } from "./components/ui/LabelInputGroup";
@@ -9,7 +11,7 @@ import { productSchema } from "./validation";
 import { type ProductSchemaProps } from "./types";
 import { CircleColor } from "./components/ui/CircleColor";
 
-const defaultProduct = {
+const DEFAULT_PRODUCT = {
   title: "",
   description: "",
   imageURL: "",
@@ -17,21 +19,24 @@ const defaultProduct = {
   colors: [],
   category: "",
 };
+const DEFAULT_ERRORS = {
+  title: "",
+  description: "",
+  imageURL: "",
+  price: "",
+};
 
 function App() {
   //**SECTION - States
-  const [product, setProduct] = useState<Product>(defaultProduct);
+  const [products, setProducts] = useState<Product[]>(PRODUCT_LIST);
+  const [product, setProduct] = useState<Product>(DEFAULT_PRODUCT);
 
   const [isOpen, setIsOpen] = useState(false);
   const [tempColors, setTempColors] = useState<string[]>([]);
+
   console.log(tempColors);
 
-  const [errors, setErrors] = useState<ProductSchemaProps>({
-    title: "",
-    description: "",
-    imageURL: "",
-    price: "",
-  });
+  const [errors, setErrors] = useState<ProductSchemaProps>(DEFAULT_ERRORS);
   //**SECTION - Handlers
 
   const open = () => setIsOpen(true);
@@ -63,13 +68,8 @@ function App() {
     }));
   };
   const handleCancel = () => {
-    setProduct(defaultProduct);
-    setErrors({
-      title: "",
-      description: "",
-      imageURL: "",
-      price: "",
-    });
+    setProduct(DEFAULT_PRODUCT);
+    setErrors(DEFAULT_ERRORS);
     close();
   };
 
@@ -88,13 +88,24 @@ function App() {
       return;
     }
 
-    console.log("Form submitted successfully:", product);
+    const newProduct: Product = {
+      ...product,
+      colors: tempColors,
+      id: uuid(),
+    };
+
+    setProducts((prevProducts) => [...prevProducts, newProduct]);
+    setProduct(DEFAULT_PRODUCT);
+    setTempColors([]);
+    setErrors(DEFAULT_ERRORS);
+    close();
+    console.log("Form submitted successfully:", newProduct);
   };
 
   return (
     <main className="container mx-auto">
       <div className="grid grid-cols-1 gap-4 py-12 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {productList.map((product: Product) => {
+        {products.map((product: Product) => {
           return <ProductCard {...product} key={product.id} />;
         })}
       </div>
@@ -105,7 +116,7 @@ function App() {
 
         <Modal isOpen={isOpen} close={close} title="Add product">
           <form onSubmit={handleSubmit} className="flex flex-col space-y-4">
-            {formInputsList.map((input) => (
+            {FORM_INPUTS_LIST.map((input) => (
               <LabelInputGroup
                 key={input.id}
                 value={product[input.name]}
@@ -116,7 +127,7 @@ function App() {
             ))}
 
             <div className="flex flex-wrap items-center space-x-1">
-              {colors.map((color) => (
+              {COLORS_LIST.map((color) => (
                 <CircleColor
                   key={color}
                   color={color}

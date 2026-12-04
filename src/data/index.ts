@@ -1,7 +1,7 @@
 import { v4 as uuid } from "uuid";
 import type { Category, FormInput, Product } from "../types";
 
-export const productList: Product[] = [
+export const PRODUCT_LIST: Product[] = [
   {
     id: uuid(),
     title: "Nike Shoes",
@@ -114,7 +114,7 @@ export const productList: Product[] = [
   },
 ];
 
-export const formInputsList: FormInput[] = [
+export const FORM_INPUTS_LIST: FormInput[] = [
   {
     id: "title",
     name: "title",
@@ -141,7 +141,7 @@ export const formInputsList: FormInput[] = [
   },
 ];
 
-export const colors: string[] = [
+export const COLORS_LIST: string[] = [
   "#a855f7",
   "#2563eb",
   "#84D2C5",
