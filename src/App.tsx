@@ -23,6 +23,8 @@ function App() {
   const [product, setProduct] = useState<Product>(defaultProduct);
 
   const [isOpen, setIsOpen] = useState(false);
+  const [tempColors, setTempColors] = useState<string[]>([]);
+  console.log(tempColors);
 
   const [errors, setErrors] = useState<ProductSchemaProps>({
     title: "",
@@ -34,6 +36,14 @@ function App() {
 
   const open = () => setIsOpen(true);
   const close = () => setIsOpen(false);
+
+  const handleColorClick = (color: string) => {
+    if (tempColors.includes(color)) {
+      setTempColors((prevColors) => prevColors.filter((c) => c !== color));
+    } else {
+      setTempColors((prevColors) => [...prevColors, color]);
+    }
+  };
 
   const handleChangeInput = (e: ChangeEvent<HTMLInputElement>) => {
     const { value, name } = e.target;
@@ -110,10 +120,23 @@ function App() {
                 <CircleColor
                   key={color}
                   color={color}
-                  onClick={() => console.log(color)}
+                  onClick={() => handleColorClick(color)}
                 />
               ))}
             </div>
+            {tempColors.length > 0 && (
+              <div className="flex flex-wrap items-center space-x-1">
+                {tempColors.map((color) => (
+                  <span
+                    className="rounded-md p-1 text-xs font-medium text-white shadow-sm text-shadow-md"
+                    key={color}
+                    style={{ backgroundColor: color }}
+                  >
+                    {color}
+                  </span>
+                ))}
+              </div>
+            )}
 
             <div className="flex items-center space-x-3 pt-6">
               <Button variant="save">Submit</Button>
