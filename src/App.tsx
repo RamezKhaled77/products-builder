@@ -1,12 +1,13 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import ProductCard from "./components/ProductCard";
 import Modal from "./components/ui/Modal";
-import { formInputsList, productList } from "./data";
+import { colors, formInputsList, productList } from "./data";
 import type { Product } from "./types";
 import Button from "./components/ui/Button";
 import { LabelInputGroup } from "./components/ui/LabelInputGroup";
 import { productSchema } from "./validation";
 import { type ProductSchemaProps } from "./types";
+import { CircleColor } from "./components/ui/CircleColor";
 
 const defaultProduct = {
   title: "",
@@ -103,6 +104,16 @@ function App() {
                 {...input}
               />
             ))}
+
+            <div className="flex flex-wrap items-center space-x-1">
+              {colors.map((color) => (
+                <CircleColor
+                  key={color}
+                  color={color}
+                  onClick={() => console.log(color)}
+                />
+              ))}
+            </div>
 
             <div className="flex items-center space-x-3 pt-6">
               <Button variant="save">Submit</Button>

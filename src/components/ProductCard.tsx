@@ -35,7 +35,8 @@ const ProductCard = ({
               colors.map((color) => (
                 <span
                   key={color}
-                  className={`h-5 w-5 cursor-pointer rounded-full border-2 border-white shadow-sm bg-[${color}]`}
+                  className={`h-5 w-5 cursor-pointer rounded-full border-2 border-white shadow-sm`}
+                  style={{ backgroundColor: color }}
                 ></span>
               ))}
           </div>

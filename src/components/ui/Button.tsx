@@ -1,12 +1,12 @@
 import clsx from "clsx";
-import type { FormEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 const buttonVariants = {
   default: "bg-indigo-600 text-white hover:bg-indigo-700 ",
   edit: "bg-blue-600 text-white hover:bg-blue-700 ",
   delete: "bg-red-600 text-white hover:bg-red-700 ",
   save: "bg-green-600 text-white hover:bg-green-700 ",
-  cancel: "bg-gray-500 text-zinc-200 hover:bg-gray-600 ",
+  cancel: "bg-gray-500 text-zinc-100 hover:bg-gray-600 ",
 };
 
 type ButtonVariantsKeys = keyof typeof buttonVariants;
