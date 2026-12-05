@@ -3,6 +3,7 @@ import { v4 as uuid } from "uuid";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import ProductCard from "./components/ProductCard";
 import Modal from "./components/ui/Modal";
+import SelectInput from "./components/ui/SelectInput";
 import { COLORS_LIST, FORM_INPUTS_LIST, PRODUCT_LIST } from "./data";
 import type { Product } from "./types";
 import Button from "./components/ui/Button";
@@ -33,6 +34,8 @@ function App() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [tempColors, setTempColors] = useState<string[]>([]);
+
+  const [category, setCategory] = useState<string>("");
 
   console.log(tempColors);
 
@@ -91,6 +94,7 @@ function App() {
     const newProduct: Product = {
       ...product,
       colors: tempColors,
+      category,
       id: uuid(),
     };
 
@@ -126,6 +130,11 @@ function App() {
               />
             ))}
 
+            <SelectInput
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            />
+
             <div className="flex flex-wrap items-center space-x-1">
               {COLORS_LIST.map((color) => (
                 <CircleColor
@@ -135,6 +144,7 @@ function App() {
                 />
               ))}
             </div>
+
             {tempColors.length > 0 && (
               <div className="flex flex-wrap items-center space-x-1">
                 {tempColors.map((color) => (
