@@ -11,7 +11,7 @@ const buttonVariants = {
 
 type ButtonVariantsKeys = keyof typeof buttonVariants;
 
-interface ButtonProps {
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
   variant?: ButtonVariantsKeys;
   classes?: string;

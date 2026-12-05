@@ -1,6 +1,7 @@
 import { Field, Label, Select } from "@headlessui/react";
 import clsx from "clsx";
 import { ChevronDown } from "lucide-react";
+import { CATEGORIES_LIST } from "../../data";
 
 interface SelectInputProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   value: string;
@@ -20,10 +21,11 @@ export default function SelectInput({ value, ...rest }: SelectInputProps) {
               "focus:not-data-focus:outline-none data-focus:outline-2 data-focus:-outline-offset-2 data-focus:outline-black/25",
             )}
           >
-            <option value="active">Active</option>
-            <option value="paused">Paused</option>
-            <option value="delayed">Delayed</option>
-            <option value="canceled">Canceled</option>
+            {CATEGORIES_LIST.map((category) => (
+              <option key={category.id} value={category.name}>
+                {category.name}
+              </option>
+            ))}
           </Select>
           <ChevronDown className="group pointer-events-none absolute top-2.5 right-2.5 size-4 fill-white/60" />
         </div>

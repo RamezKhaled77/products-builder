@@ -39,11 +39,10 @@ export const productSchema = (product: ProductSchemaProps) => {
   if (
     !product.description ||
     product.description.trim() === "" ||
-    product.description.length < 10 ||
-    product.description.length > 80
+    product.description.length < 10
   ) {
     errors.description =
-      "Description is required and must be between 10 and 80 characters.";
+      "Description is required and must be greater than 10 characters.";
   }
 
   if (!product.imageURL || !validateURL(product.imageURL)) {

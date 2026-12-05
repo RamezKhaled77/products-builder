@@ -8,6 +8,7 @@ export interface Product {
   price: string;
   colors: string[];
   category: string;
+  onEditClick?: () => void;
 }
 
 export interface FormInput {

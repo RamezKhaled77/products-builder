@@ -155,7 +155,7 @@ export const COLORS_LIST: string[] = [
   "#645CBB",
 ];
 
-export const categories: Category[] = [
+export const CATEGORIES_LIST: Category[] = [
   {
     id: uuid(),
     name: "Nike",
