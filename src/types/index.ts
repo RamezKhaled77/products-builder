@@ -9,6 +9,7 @@ export interface Product {
   colors: string[];
   category: string;
   onEditClick?: () => void;
+  onDeleteClick?: () => void;
 }
 
 export interface FormInput {

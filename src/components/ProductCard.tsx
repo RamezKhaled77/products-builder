@@ -9,6 +9,7 @@ const ProductCard = ({
   imageURL,
   colors,
   onEditClick = () => {},
+  onDeleteClick = () => {},
 }: Product) => {
   const handleClick = () => {
     onEditClick();
@@ -48,7 +49,7 @@ const ProductCard = ({
           <Button handleClick={handleClick} variant="edit">
             Edit
           </Button>
-          <Button handleClick={() => {}} variant="delete">
+          <Button handleClick={onDeleteClick} variant="delete">
             Delete
           </Button>
         </div>

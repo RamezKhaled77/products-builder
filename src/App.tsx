@@ -87,6 +87,10 @@ function App() {
     }));
   };
 
+  const handleDeleteProduct = (id: string | undefined) => {
+    setProducts((prevProducts) => prevProducts.filter((p) => p.id !== id));
+  };
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -147,6 +151,7 @@ function App() {
                 setCategory(product.category);
                 open();
               }}
+              onDeleteClick={() => handleDeleteProduct(product.id)}
             />
           );
         })}
